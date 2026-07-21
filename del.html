@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>诈骗案例</title>
+  <link rel="stylesheet" href="csses/bootstrap.css">
+  <style>
+    .droplist { display: none; }
+    .dropbox:hover .droplist { display: block; }
+  </style>
+</head>
+<body style="background-color:rgba(220, 220, 220, 0.832)">
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="index.html">反诈网站</a>
+      </div>
+      <div class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+          <li><a href="index.html">宣传首页</a></li>
+          <li><a href="add.html">反诈小课堂</a></li>
+          <li class="active"><a href="del.html">诈骗案例</a></li>
+          <li><a href="check.html">防范诈骗</a></li>
+          <li><a href="mod.html">用户登录</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <div id="chart1" style="width:100%;height:300px;margin-bottom:20px;"></div>
+        <div id="chart2" style="width:100%;height:300px;"></div>
+      </div>
+      <div class="col-md-6">
+        <div class="alert alert-success" role="alert">
+          案情概述：张先生在网上看到一则低价销售热门手机的广告，心动之下联系了卖家。
+          卖家要求张先生先通过微信转账支付货款，并承诺随即发货。张先生转账后，卖家却以各种理由拖延发货，最终失联。
+          <br>诈骗手法：利用低价诱惑，诱导受害者先行付款，随后以各种借口不发货或消失。
+        </div>
+        <div class="alert alert-info" role="alert">
+          案情概述：李女士接到自称是某地公安局的电话，对方称她涉嫌一起洗钱案件，要求她配合调查，并提供个人银行账户信息以证明清白。
+          李女士信以为真，按照对方要求操作，结果被骗走数万元。
+          <br>诈骗手法：冒充公检法工作人员，利用受害者的恐惧心理，诱导其提供个人信息和银行账户信息，进而实施诈骗。
+        </div>
+        <div class="alert alert-warning" role="alert">
+          案情概述：王先生在某社交平台上认识了一位自称是投资专家的好友，对方推荐了一款高收益的投资理财产品。
+          王先生心动之下，按照对方提供的链接注册并投资了大量资金，结果平台无法提现，才发现被骗。
+          <br>诈骗手法：通过社交平台结识受害者，以高收益为诱饵，诱导其投资虚假理财产品。
+        </div>
+        <div class="alert alert-danger" role="alert">
+          案情概述：小刘在兼职群里看到一则刷单返利的广告，对方称只需完成简单的刷单任务即可获得高额返利。
+          小刘尝试后，前几单确实获得了返利，但随后对方要求加大刷单金额，小刘转账后却再也无法提现。
+          <br>诈骗手法：以小额返利为诱饵，诱导受害者加大刷单金额，随后以各种理由拒绝提现。
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:30px;">
+      <div class="col-md-12">
+        <div id="main" style="width:100%;height:400px;"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/jquery-1.12.3.min.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script type="text/javascript">
+    window.onload = function () {
+      if (typeof echarts === 'undefined') { console.error('ECharts not loaded'); return; }
+      // 初始化第一个图表
+      var chart1 = echarts.init(document.getElementById('chart1'));
+      var option1 = {
+        title: { text: '诈骗案例' },
+        tooltip: {},
+        legend: { data: ['被诈骗人数'] },
+        xAxis: { data: ['电信诈骗', '网络交友'] },
+        yAxis: {},
+        series: [{ name: '诈骗人数', type: 'bar', data: [200, 350] }]
+      };
+      chart1.setOption(option1);
+
+      // 初始化第二个图表
+      var chart2 = echarts.init(document.getElementById('chart2'), 'light');
+      var option2 = {
+        title: { text: '最多诈骗案例' },
+        tooltip: {},
+        legend: { data: ['被诈骗人数'] },
+        xAxis: { data: ['电信诈骗', 'AI诈骗', '熟人诈骗'] },
+        yAxis: {},
+        series: [{ name: '诈骗人数', type: 'bar', data: [150, 230, 180] }]
+      };
+      chart2.setOption(option2);
+
+      // 初始化折线图（月份趋势）
+      var myChart = echarts.init(document.getElementById('main'));
+      var option3 = {
+        title: { text: '诈骗频发月份' },
+        xAxis: { type: 'category', data: ['7月', '11月', '12月'] },
+        yAxis: { type: 'value' },
+        series: [{ data: [120, 200, 150], type: 'line' }]
+      };
+      myChart.setOption(option3);
+    };
+  </script>
+</body>
+</html>

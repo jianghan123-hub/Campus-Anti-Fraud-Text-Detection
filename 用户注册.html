@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <link rel="stylesheet" href="css/regist.css">
+	<script src="js/login.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="index.html">反诈网站</a>
+            </div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html">宣传首页</a></li>
+                    <li><a href="add.html">反诈小课堂</a></li>
+                    <li><a href="del.html">诈骗案例</a></li>
+                    <li><a href="check.html">防范诈骗</a></li>
+                    <li><a href="mod.html">用户登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+		<center>
+        <h1>用户注册</h1>
+		<form action="Success.html" target="_blank" method="get " >
+			<table border="0">
+				<tr>
+					<td><label for="firstname">用户名</label></td>
+					<td><input type="text" name="firstname" id="firstname" required="required" value="" /></td>
+				</tr>
+				
+				<tr>
+					<td><label for="password">密码:</label></td>
+					<td><input type="password" name="password" required="required" pattern="^[a-zA-Z]\w{5,17}$" id="password" value="" />（至少包含6个字符）</td>
+				</tr>
+				<tr>
+					<td><label for="password2">再次输入密码:</label></td>
+					<td><input type="password" name="password2" required="required" pattern="^[a-zA-Z]\w{5,17}$" id="password2" value="" /></td>
+				</tr>
+				<tr>
+					<td><label for="myEmail">电子邮箱:</label></td>
+					<td><input type="email" name="myEmail" id="myEmail" value="" />（必须包含@字符）</td>
+				</tr>
+				<tr>
+					<td><label>性别:</label></td>
+					<td>
+						<input type="radio" name="sex" id="" value="male" />男
+						<input type="radio" name="sex" id="" value="female" />女
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="checkbox" id="ch1">用户已阅读且已同意
+					</td>
+				</tr>
+				<tr>
+					<td><label>出生日期:</label></td>
+					<td>
+						<input type="text" size="1" name="year"placeholder="yyyy" id="" value="" />年
+						<select name="month">
+							<option value ="0">[选择月份]</option>
+							<option value ="1">1月</option>
+							<option value ="2">2月</option>
+							<option value ="3">3月</option>
+							<option value ="4">4月</option>
+							<option value ="5">5月</option>
+							<option value ="6">6月</option>
+							<option value ="7">7月</option>
+							<option value ="8">8月</option>
+							<option value ="9">9月</option>
+							<option value ="10">10月</option>
+							<option value ="11">11月</option>
+							<option value ="12">12月</option>
+						</select>
+						<input type="text" size="1" name="day" placeholder="dd"/>日
+					</td>
+				</tr>
+			</table>
+            <button type="button" onclick="checkData()">注册</button>
+			<button type="submit" class="submit-btn">重置</button>  
+		</form>
+		</center>
+	
+
+
+</body>
+</html>
