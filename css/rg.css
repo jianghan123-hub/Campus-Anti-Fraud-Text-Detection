@@ -1,0 +1,20 @@
+.content-box{
+    height: 500px;
+    background-color: antiquewhite;
+    margin-top: 50px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reg-box{
+    width: 350px;
+    height: 350px;
+    background-color:rgba(139, 34, 128, 0.182);
+    padding: 10px;
+    border-radius: 10px;
+  
+}
+
+
+
